@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Байэл & Диля — Сайт-приглашение</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  min-height:100vh;
+  font-family:Georgia,"Times New Roman",serif;
+  background:#d8d2c8;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+.page{
+  min-height:100vh;
+  position:relative;
+  overflow:hidden;
+  padding:35px 14px 60px;
+  background:
+    linear-gradient(rgba(255,255,255,.08),rgba(0,0,0,.22)),
+    radial-gradient(circle at 10% 18%,rgba(255,255,255,.9),transparent 18%),
+    radial-gradient(circle at 92% 76%,rgba(255,255,255,.6),transparent 18%),
+    linear-gradient(120deg,#eee7dc,#b7afa4,#f7f2eb);
+}
+
+.page::before{
+  content:"";
+  position:absolute;
+  inset:-25%;
+  background:repeating-linear-gradient(120deg,rgba(255,255,255,.26) 0 2px,transparent 2px 12px);
+  filter:blur(2px);
+  opacity:.8;
+  animation:silk 9s ease-in-out infinite alternate;
+}
+
+@keyframes silk{
+  from{transform:translateX(-30px) rotate(0deg)}
+  to{transform:translateX(30px) rotate(2deg)}
+}
+
+.flower{
+  position:absolute;
+  width:150px;
+  height:150px;
+  opacity:.9;
+  z-index:2;
+  background:
+    radial-gradient(circle at 35% 35%,#fff 0 8%,transparent 9%),
+    radial-gradient(circle at 50% 42%,#fff 0 7%,transparent 8%),
+    radial-gradient(circle at 62% 58%,#fff 0 8%,transparent 9%),
+    radial-gradient(circle at 42% 62%,#fff 0 7%,transparent 8%),
+    radial-gradient(circle at 70% 75%,#7c936f 0 3%,transparent 4%);
+  filter:drop-shadow(0 6px 10px rgba(255,255,255,.45));
+  animation:flowerMove 5s ease-in-out infinite alternate;
+}
+
+@keyframes flowerMove{
+  from{transform:translateY(0) rotate(0)}
+  to{transform:translateY(16px) rotate(4deg)}
+}
+
+.f1{top:78px;left:-38px}
+.f2{right:-38px;bottom:108px;transform:rotate(180deg)}
+.f3{right:10px;bottom:30px;transform:scale(.75) rotate(20deg)}
+
+.title-main{
+  position:relative;
+  z-index:5;
+  text-align:center;
+  font-size:clamp(30px,8vw,48px);
+  letter-spacing:1px;
+  color:white;
+  text-shadow:0 2px 18px rgba(0,0,0,.28);
+  margin:26px 0 18px;
+  font-weight:400;
+}
+
+.phone-wrap{
+  position:relative;
+  z-index:5;
+  width:min(330px,88vw);
+  margin:0 auto;
+}
+
+.phone-outline{
+  position:absolute;
+  inset:-18px;
+  border:4px solid rgba(255,255,255,.92);
+  border-radius:48px;
+  box-shadow:
+    0 0 18px rgba(255,255,255,.8),
+    inset 0 0 16px rgba(255,255,255,.5);
+  pointer-events:none;
+}
+
+.phone-outline::before,
+.phone-outline::after{
+  content:"";
+  position:absolute;
+  width:8px;
+  height:78px;
+  border:3px solid rgba(255,255,255,.82);
+  top:120px;
+  border-radius:10px;
+}
+
+.phone-outline::before{left:-12px}
+.phone-outline::after{right:-12px}
+
+.phone{
+  height:620px;
+  border-radius:36px;
+  background:#fff;
+  overflow-y:auto;
+  overflow-x:hidden;
+  position:relative;
+  box-shadow:0 28px 70px rgba(0,0,0,.26);
+  scroll-snap-type:y mandatory;
+  scroll-behavior:smooth;
+}
+
+.phone::-webkit-scrollbar{width:0}
+
+.status{
+  position:sticky;
+  top:0;
+  height:42px;
+  background:#fff;
+  color:#000;
+  z-index:30;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 18px;
+  font-family:Arial,sans-serif;
+  font-size:12px;
+  font-weight:700;
+  transition:.25s;
+}
+
+.phone.scrolling .status{
+  box-shadow:0 8px 22px rgba(0,0,0,.16);
+}
+
+.island{
+  position:absolute;
+  top:8px;
+  left:50%;
+  transform:translateX(-50%);
+  width:118px;
+  height:26px;
+  border-radius:999px;
+  background:#050505;
+}
+
+.rec{
+  position:absolute;
+  right:92px;
+  top:14px;
+  width:10px;
+  height:10px;
+  background:#b40000;
+  border-radius:50%;
+  z-index:31;
+  animation:record 1.2s infinite alternate;
+}
+
+@keyframes record{
+  from{opacity:.35}
+  to{opacity:1}
+}
+
+.slide{
+  min-height:578px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:34px 20px;
+  scroll-snap-align:start;
+  opacity:.35;
+  transform:scale(.94);
+  filter:blur(4px);
+  transition:opacity .9s ease, transform .9s ease, filter .9s ease;
+}
+
+.slide.active{
+  opacity:1;
+  transform:scale(1);
+  filter:blur(0);
+}
+
+.slide.active .animate{
+  animation:slideUp 1s ease forwards;
+}
+
+@keyframes slideUp{
+  from{opacity:0;transform:translateY(40px);filter:blur(7px)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+
+.hero{
+  background:
+    linear-gradient(rgba(45,0,10,.12),rgba(0,0,0,.25)),
+    url("https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=90");
+  background-size:cover;
+  background-position:center;
+  color:white;
+}
+
+.hero::after,.dark-photo::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(transparent,rgba(0,0,0,.45));
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  margin-top:70px;
+}
+
+.script{
+  font-size:34px;
+  font-style:italic;
+  font-weight:400;
+  line-height:1.05;
+  text-shadow:0 2px 18px rgba(0,0,0,.55);
+}
+
+.names{
+  margin-top:210px;
+  font-size:34px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.ornament{
+  width:130px;
+  height:28px;
+  margin:24px auto 0;
+  position:relative;
+}
+
+.ornament::before{
+  content:"❦";
+  font-size:32px;
+  color:#2c1d17;
+}
+
+.calendar{
+  background:
+    linear-gradient(rgba(255,255,255,.76),rgba(255,255,255,.76)),
+    url("https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=900&q=80");
+  background-size:cover;
+  background-position:center;
+  color:#161616;
+  flex-direction:column;
+}
+
+.month{
+  font-size:38px;
+  font-style:italic;
+  margin-bottom:18px;
+}
+
+.days{
+  width:100%;
+  max-width:250px;
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:14px 10px;
+  font-size:14px;
+}
+
+.week{font-weight:700}
+
+.heart-date{
+  border:2px solid #c73565;
+  border-radius:50%;
+  color:#c73565;
+  transform:scale(1.3);
+  animation:heartPulse 1.5s infinite;
+}
+
+@keyframes heartPulse{
+  0%,100%{box-shadow:0 0 0 rgba(199,53,101,0)}
+  50%{box-shadow:0 0 18px rgba(199,53,101,.45)}
+}
+
+.dark-photo{
+  background:
+    linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.2)),
+    url("https://images.unsplash.com/photo-1509927083803-4bd519298ac4?auto=format&fit=crop&w=900&q=90");
+  background-size:cover;
+  background-position:center;
+  color:white;
+  flex-direction:column;
+}
+
+.countdown{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  width:100%;
+  margin-top:70px;
+}
+
+.time-box{
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.7);
+  background:rgba(0,0,0,.3);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  backdrop-filter:blur(8px);
+  animation:timerGlow 2s infinite alternate;
+}
+
+@keyframes timerGlow{
+  to{box-shadow:0 0 18px rgba(255,255,255,.5)}
+}
+
+.time-box strong{font-size:20px}
+.time-box small{font-family:Arial,sans-serif;font-size:9px}
+
+.invite{
+  background:
+    linear-gradient(rgba(255,255,255,.82),rgba(255,255,255,.82)),
+    url("https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=900&q=80");
+  background-size:cover;
+  background-position:center;
+  color:#151515;
+  flex-direction:column;
+}
+
+.invite h2{
+  font-size:34px;
+  font-style:italic;
+  color:#6a5a50;
+  margin-bottom:20px;
+}
+
+.invite p{
+  line-height:1.8;
+  font-size:18px;
+}
+
+.rsvp{
+  background:
+    linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.88)),
+    url("https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=900&q=80");
+  background-size:cover;
+  color:#111;
+  flex-direction:column;
+  justify-content:flex-start;
+  padding-top:38px;
+}
+
+.rsvp h3{
+  font-size:17px;
+  letter-spacing:1px;
+  margin-bottom:22px;
+}
+
+.rsvp input{
+  width:100%;
+  height:42px;
+  border:2px solid #555;
+  border-radius:999px;
+  padding:0 16px;
+  margin:8px 0 18px;
+  background:white;
+}
+
+.radio{
+  width:100%;
+  text-align:left;
+  font-family:Arial,sans-serif;
+  font-size:13px;
+  line-height:2;
+}
+
+.send{
+  margin-top:18px;
+  background:#050505;
+  color:white;
+  border:none;
+  border-radius:999px;
+  padding:14px 34px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.final-photo{
+  width:100%;
+  min-height:300px;
+  margin-top:34px;
+  background:
+    linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.45)),
+    url("https://images.unsplash.com/photo-1525258946800-98cfd641d0de?auto=format&fit=crop&w=900&q=90");
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding-top:34px;
+  color:white;
+  font-size:22px;
+}
+
+.browser{
+  position:sticky;
+  bottom:10px;
+  margin:0 auto 10px;
+  width:86%;
+  height:42px;
+  border-radius:999px;
+  background:rgba(30,30,30,.88);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  z-index:30;
+  font-family:Arial,sans-serif;
+  font-size:12px;
+}
+
+.browser span{
+  background:rgba(255,255,255,.18);
+  padding:8px 12px;
+  border-radius:999px;
+}
+
+.insta{
+  position:relative;
+  z-index:5;
+  text-align:center;
+  color:white;
+  font-size:32px;
+  margin-top:45px;
+  text-shadow:0 2px 15px rgba(0,0,0,.35);
+}
+
+.music,.top{
+  position:fixed;
+  z-index:100;
+  width:46px;
+  height:46px;
+  border:none;
+  border-radius:50%;
+  background:rgba(0,0,0,.65);
+  color:#fff;
+  font-size:20px;
+  cursor:pointer;
+}
+
+.music{top:18px;right:18px}
+.top{right:18px;bottom:18px;display:none}
+
+.spark{
+  position:fixed;
+  color:rgba(255,255,255,.78);
+  pointer-events:none;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  from{transform:translateY(-40px) rotate(0);opacity:0}
+  15%{opacity:1}
+  to{transform:translateY(110vh) rotate(260deg);opacity:0}
+}
+
+.address{
+  background:
+    linear-gradient(rgba(255,255,255,.84),rgba(255,255,255,.84)),
+    url("https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=90");
+  background-size:cover;
+  background-position:center;
+  color:#151515;
+  flex-direction:column;
+}
+
+.address h2{
+  font-size:34px;
+  font-style:italic;
+  color:#6a5a50;
+  margin-bottom:18px;
+}
+
+.address p{
+  line-height:1.75;
+  font-size:17px;
+  margin-bottom:18px;
+}
+
+.map-btn{
+  margin-top:12px;
+  background:#050505;
+  color:white;
+  border:none;
+  border-radius:999px;
+  padding:14px 30px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.rsvp textarea{
+  width:100%;
+  height:120px;
+  border:2px solid #555;
+  border-radius:20px;
+  padding:15px;
+  resize:none;
+  background:white;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:15px;
+  margin:8px 0 18px;
+}
+
+.wish-result{
+  margin-top:14px;
+  padding:13px;
+  border-radius:18px;
+  background:rgba(255,255,255,.75);
+  color:#333;
+  font-size:14px;
+  line-height:1.5;
+  display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop preload="auto">
+  <source src="music.mp3.mpeg" type="audio/mpeg">
+</audio>
+
+<button class="music" id="musicBtn" onclick="toggleMusic()">🎵</button>
+<button class="top" id="topBtn" onclick="scrollTopPhone()">⬆</button>
+
+<div class="page">
+  <div class="flower f1"></div>
+  <div class="flower f2"></div>
+  <div class="flower f3"></div>
+
+  <h1 class="title-main">САЙТ-ПРИГЛАШЕНИЕ</h1>
+
+  <div class="phone-wrap">
+    <div class="phone-outline"></div>
+
+    <main class="phone" id="phone">
+      <div class="status">
+        <span>11:25</span>
+        <span>••• 98%</span>
+        <div class="island"></div>
+        <div class="rec"></div>
+      </div>
+
+      <section class="slide hero">
+        <div class="hero-content animate">
+          <div class="script">Wedding Day<br>it's our</div>
+          <div class="names">Байэл &<br>Диля</div>
+          <div class="ornament"></div>
+        </div>
+      </section>
+
+      <section class="slide calendar">
+        <div class="animate">
+          <div class="month">Июнь</div>
+          <div class="days">
+            <div class="week">ПН</div><div class="week">ВТ</div><div class="week">СР</div><div class="week">ЧТ</div><div class="week">ПТ</div><div class="week">СБ</div><div class="week">ВС</div>
+            <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div>
+            <div>8</div><div>9</div><div>10</div><div>11</div><div>12</div><div>13</div><div>14</div>
+            <div>15</div><div>16</div><div>17</div><div>18</div><div>19</div><div>20</div><div>21</div>
+            <div class="heart-date">22</div><div>23</div><div>24</div><div>25</div><div>26</div><div>27</div><div>28</div>
+          </div>
+          <div class="ornament"></div>
+        </div>
+      </section>
+
+      <section class="slide dark-photo">
+        <div class="countdown animate">
+          <div class="time-box"><strong id="days">0</strong><small>күн</small></div>
+          <div class="time-box"><strong id="hours">0</strong><small>саат</small></div>
+          <div class="time-box"><strong id="minutes">0</strong><small>мүнөт</small></div>
+          <div class="time-box"><strong id="seconds">0</strong><small>секунд</small></div>
+        </div>
+      </section>
+
+      <section class="slide invite">
+        <div class="animate">
+          <h2>С урматтоо менен</h2>
+          <p>
+            Урматтуу туугандар жана достор!<br><br>
+            Сиздерди биздин үйлөнүү тоюбузга чакырабыз.
+            Кубанычыбызга ортоктош болуп, ак тилегиңиздерди айтып келиңиздер.
+          </p>
+          <div class="ornament"></div>
+        </div>
+      </section>
+
+      <section class="slide address">
+        <div class="animate">
+          <h2>Той дареги</h2>
+          <p>
+            Салтанаттуу кечебиз Ош шаарындагы <br>
+            <strong>Зухра ресторанында</strong> өтөт.
+          </p>
+          <p>
+            <strong>Күнү:</strong> 22-июнь 2026<br>
+            <strong>Сааты:</strong> 17:00
+          </p>
+          <button class="map-btn" onclick="openMap()">Картадан ачуу</button>
+          <div class="ornament"></div>
+        </div>
+      </section>
+
+      <section class="slide rsvp">
+        <div class="animate">
+          <h3>КААЛОО-ТИЛЕК ЖАЗЫҢЫЗ</h3>
+
+          <input id="guestName" placeholder="Атыңыз">
+
+          <textarea id="wishText" placeholder="Жаштарга каалоо-тилегиңизди жазыңыз..."></textarea>
+
+          <button class="send" onclick="saveWish()">ЖӨНӨТҮҮ</button>
+
+          <div id="wishResult" class="wish-result"></div>
+
+          <div class="final-photo">
+            Сиздерди урматтоо менен,<br>
+            эки жаштын ата-энелери
+          </div>
+        </div>
+      </section>
+
+      <div class="browser">
+        <span>‹</span>
+        <span>Baiel & Dilya</span>
+        <span>⋯</span>
+      </div>
+    </main>
+  </div>
+
+  <div class="insta">Baiel & Dilya</div>
+</div>
+
+<script>
+const music=document.getElementById("music");
+const musicBtn=document.getElementById("musicBtn");
+const phone=document.getElementById("phone");
+const topBtn=document.getElementById("topBtn");
+let playing=false;
+let scrollTimer;
+
+function toggleMusic(){
+  if(!playing){
+    music.volume=.65;
+    music.play().then(()=>{
+      playing=true;
+      musicBtn.textContent="⏸";
+    });
+  }else{
+    music.pause();
+    playing=false;
+    musicBtn.textContent="🎵";
+  }
+}
+
+function scrollTopPhone(){
+  phone.scrollTo({top:0,behavior:"smooth"});
+}
+
+function countdown(){
+  const target=new Date("2026-06-22T17:00:00+06:00").getTime();
+  const now=Date.now();
+  const d=target-now;
+  if(d<=0)return;
+  document.getElementById("days").textContent=Math.floor(d/(1000*60*60*24));
+  document.getElementById("hours").textContent=Math.floor((d/(1000*60*60))%24);
+  document.getElementById("minutes").textContent=Math.floor((d/(1000*60))%60);
+  document.getElementById("seconds").textContent=Math.floor((d/1000)%60);
+}
+
+function animateSlides(){
+  const slides=document.querySelectorAll(".slide");
+  const phoneRect=phone.getBoundingClientRect();
+
+  slides.forEach(slide=>{
+    const rect=slide.getBoundingClientRect();
+
+    if(rect.top < phoneRect.top + phoneRect.height * 0.62 &&
+       rect.bottom > phoneRect.top + phoneRect.height * 0.28){
+      slide.classList.add("active");
+    }else{
+      slide.classList.remove("active");
+    }
+  });
+
+  topBtn.style.display=phone.scrollTop>400?"block":"none";
+}
+
+phone.addEventListener("scroll",()=>{
+  phone.classList.add("scrolling");
+  animateSlides();
+
+  clearTimeout(scrollTimer);
+  scrollTimer=setTimeout(()=>{
+    phone.classList.remove("scrolling");
+  },160);
+});
+
+function sparkles(){
+  const symbols=["✦","✧","❀","♡","•"];
+  for(let i=0;i<35;i++){
+    const s=document.createElement("div");
+    s.className="spark";
+    s.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    s.style.left=Math.random()*100+"vw";
+    s.style.top="-40px";
+    s.style.fontSize=(Math.random()*16+12)+"px";
+    s.style.animationDuration=(Math.random()*8+7)+"s";
+    s.style.animationDelay=(Math.random()*8)+"s";
+    document.body.appendChild(s);
+  }
+}
+
+
+function openMap(){
+  window.open("https://www.google.com/maps/search/?api=1&query=Zuhra+restaurant+Osh","_blank");
+}
+
+function saveWish(){
+  const name=document.getElementById("guestName").value.trim();
+  const wish=document.getElementById("wishText").value.trim();
+  const result=document.getElementById("wishResult");
+
+  if(name==="" || wish===""){
+    alert("Атыңызды жана каалоо-тилегиңизди жазыңыз.");
+    return;
+  }
+
+  result.style.display="block";
+  result.innerHTML=`<strong>${name}</strong><br>${wish}`;
+
+  document.getElementById("guestName").value="";
+  document.getElementById("wishText").value="";
+
+  alert("Рахмат! Каалоо-тилегиңиз кабыл алынды.");
+}
+
+window.addEventListener("load",()=>{
+  countdown();
+  animateSlides();
+  sparkles();
+});
+
+setInterval(countdown,1000);
+</script>
+
+</body>
+</html>
